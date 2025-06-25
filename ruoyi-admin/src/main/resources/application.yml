@@ -87,7 +87,28 @@ spring:
         max-active: 8
         # #连接池最大阻塞等待时间（使用负值表示没有限制）
         max-wait: -1ms
-
+#  quartz:
+#    properties:
+#      org:
+#        quartz:
+#          jobStore:
+#            # 使用标准配置
+#            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+#            driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+#            tablePrefix: QRTZ_
+#            isClustered: true
+#            useProperties: false
+#
+#          # 数据源配置改为直接指定连接参数
+#          dataSource:
+#            myDS:
+#              provider: druid  # 关键：指定使用Druid
+#              driver: com.mysql.cj.jdbc.Driver
+#              URL: jdbc:mysql://localhost:3307/ry-vue?useSSL=false&serverTimezone=Asia/Shanghai
+#              user: root
+#              password: 20082
+#              maxConnections: 10
+#              validationQuery: select 1
 # token配置
 token:
   # 令牌自定义标识

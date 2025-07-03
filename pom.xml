@@ -35,6 +35,7 @@
         <logback.version>1.2.13</logback.version>
         <spring-security.version>5.7.12</spring-security.version>
         <spring-framework.version>5.3.39</spring-framework.version>
+        <spring-statemachine-core.version>3.2.0</spring-statemachine-core.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -183,6 +184,22 @@
                 <version>${kaptcha.version}</version>
             </dependency>
 
+            <!-- 状态机 -->
+            <dependency>
+                <groupId>org.springframework.statemachine</groupId>
+                <artifactId>spring-statemachine-core</artifactId>
+                <version>${spring-statemachine-core.version}</version>
+            </dependency>
+
+
+            <!-- 测试 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-test</artifactId>
+                <scope>test</scope>
+                <version>2.7.0</version> <!-- 使用你的Spring Boot版本 -->
+            </dependency>
+
             <!-- 定时任务-->
             <dependency>
                 <groupId>com.ruoyi</groupId>
@@ -229,6 +246,7 @@
         <module>ruoyi-generator</module>
         <module>ruoyi-common</module>
         <module>ruoyi-test</module>
+        <module>ruoyi-statusSet</module>
     </modules>
     <packaging>pom</packaging>
 

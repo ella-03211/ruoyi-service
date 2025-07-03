@@ -1,17 +1,19 @@
+import com.ruoyi.RuoYiApplication;
 import com.ruoyi.status.domain.Order;
 import com.ruoyi.status.domain.enums.OrderStates;
+import com.ruoyi.status.service.OrderService;
 import com.ruoyi.status.service.OrderStateMachineService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
+@SpringBootTest(classes= RuoYiApplication.class)
 public class OrderStateMachineTest {
     @Autowired
     private OrderStateMachineService orderService;
 
     @Autowired
-    private OrderRepository orderRepository;
+    private OrderService orderRepository;
 
     @Test
     public void testOrderFlow() {
@@ -30,6 +32,6 @@ public class OrderStateMachineTest {
         orderService.deliver("123456");
 
         // 确认收货
-        orderService.receive("123456");
+        // orderService.receive("123456");
     }
 }

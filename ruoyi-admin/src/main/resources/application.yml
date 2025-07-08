@@ -148,3 +148,23 @@ xss:
   excludes: /system/notice
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
+
+# xxl-job配置
+xxl:
+  job:
+    admin:
+      addresses: http://192.168.43.1:8081/xxl-job-admin
+      # 必须与调度中心配置的登录账号一致
+      username: admin
+      password: 123456
+      # 必须与调度中心配置的accessToken一致（默认是default_token）
+      accessToken: default_token
+    executor:
+      appname: ruoyi-executor
+      address:
+      ip:
+      port: 9999
+      # 执行器的accessToken需与调度中心一致
+      accessToken: default_token
+      logpath: /data/applogs/xxl-job/jobhandler
+      logretentiondays: 30

@@ -61,6 +61,20 @@
             <artifactId>ruoyi-generator</artifactId>
         </dependency>
 
+<!--        &lt;!&ndash;xxljob模块&ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>com.xuxueli</groupId>-->
+<!--            <artifactId>xxl-job-core</artifactId>-->
+<!--            <version>2.3.0</version>-->
+<!--            &lt;!&ndash; 排除可能冲突的依赖 &ndash;&gt;-->
+<!--            <exclusions>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.springframework</groupId>-->
+<!--                    <artifactId>spring-core</artifactId>-->
+<!--                </exclusion>-->
+<!--            </exclusions>-->
+<!--        </dependency>-->
+
     </dependencies>
 
     <build>

@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+
+  # MySQL 数据库
+  mysql:
+    image: mysql:5.7
+    container_name: ruoyi-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 20082
+      MYSQL_DATABASE: ry-vue
+      TZ: Asia/Shanghai
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/ry_20250522.sql:/tmp/sql/01_ry.sql
+      - ./sql/quartz.sql:/tmp/sql/02_quartz.sql
+      - ./docker/mysql/init.sh:/docker-entrypoint-initdb.d/init.sh
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - ruoyi-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p20082"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Redis 缓存
+  redis:
+    image: redis:6-alpine
+    container_name: ruoyi-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - ruoyi-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # 后端服务
+  ruoyi-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ruoyi-backend
+    environment:
+      TZ: Asia/Shanghai
+      # 覆盖数据库连接（容器内用服务名代替 localhost）
+      SPRING_DATASOURCE_DRUID_MASTER_URL: jdbc:mysql://mysql:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8
+      SPRING_DATASOURCE_DRUID_MASTER_USERNAME: root
+      SPRING_DATASOURCE_DRUID_MASTER_PASSWORD: 20082
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+    ports:
+      - "8080:8080"
+    volumes:
+      - upload_data:/ruoyi/uploadPath
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ruoyi-net
+
+  # 前端服务（Nginx）
+  ruoyi-frontend:
+    build:
+      context: ./ruoyi-ui
+      dockerfile: Dockerfile
+    container_name: ruoyi-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - ruoyi-backend
+    networks:
+      - ruoyi-net
+
+networks:
+  ruoyi-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  redis_data:
+  upload_data:

@@ -2,6 +2,26 @@ version: '3.8'
 
 services:
 
+  # Nacos 配置中心
+  nacos:
+    image: nacos/nacos-server:v2.2.3
+    container_name: ruoyi-nacos
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+      TZ: Asia/Shanghai
+    ports:
+      - "8848:8848"
+    volumes:
+      - nacos_data:/home/nacos/data
+    networks:
+      - ruoyi-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   # MySQL 数据库
   mysql:
     image: mysql:5.7
@@ -51,12 +71,11 @@ services:
     container_name: ruoyi-backend
     environment:
       TZ: Asia/Shanghai
-      # 覆盖数据库连接（容器内用服务名代替 localhost）
-      SPRING_DATASOURCE_DRUID_MASTER_URL: jdbc:mysql://mysql:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8
-      SPRING_DATASOURCE_DRUID_MASTER_USERNAME: root
-      SPRING_DATASOURCE_DRUID_MASTER_PASSWORD: 20082
-      SPRING_REDIS_HOST: redis
-      SPRING_REDIS_PORT: 6379
+      # Nacos 配置中心地址（容器内用服务名）
+      NACOS_SERVER: nacos:8848
+      NACOS_NAMESPACE: ""           # 留空使用 public 命名空间，或填入对应命名空间ID
+      NACOS_USERNAME: nacos
+      NACOS_PASSWORD: nacos
     ports:
       - "8080:8080"
     volumes:
@@ -65,6 +84,8 @@ services:
       mysql:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      nacos:
         condition: service_healthy
     networks:
       - ruoyi-net
@@ -90,3 +111,4 @@ volumes:
   mysql_data:
   redis_data:
   upload_data:
+  nacos_data:
